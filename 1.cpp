@@ -4,15 +4,15 @@
 #define lowbit(x) ((x)&(-x))
 #define IOS std::ios::sync_with_stdio(false),cin.tie(0),cin.tie(0)
 #define endl '\n'
-const int N = 1e6+10;
+const int N = 2e5+10;
 using namespace std;
 
+vector<int> a(N);
+vector<int> b(N);
+
 void solve(){
-	int n,d;
-	cin >> n >> d;
-	cout << n-(n/d) << endl;
-	
-	
+	int n;
+	cin >> n;
 }
 
 
