@@ -5,7 +5,7 @@
             //这里构建build任务
             "label": "build",
             "type": "shell",
-            "command": "gcc",
+            "command": "g++",
             "args": [
                 //此处为编译选项
                 "${file}", //该(单文件编译)
@@ -18,7 +18,7 @@
                 "-Wall", //获取警告
                 "-static-libgcc",
                 "-fexec-charset=GBK", //按GBK编码
-                "-std=c11" //选择C标准,这里按照你需要的换
+                "-std=c++11" //选择C++标准,这里按照你需要的更换
             ],
             "group": {
                 //把该任务放在build组中

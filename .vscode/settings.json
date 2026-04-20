@@ -3,4 +3,8 @@
     // "files.autoSave": "afterDelay",
     // "files.autoSaveDelay": 100,
     "code-runner.saveFileBeforeRun": true,
+    "C_Cpp.errorSquiggles": "enabled",
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.autocomplete": "default",
+    "C_Cpp.formatting": "default"
 }
