@@ -1,0 +1,1 @@
+vscode自动格式化，左大括号不换行 setting.json   "C_Cpp.clang_format_style": "{ BasedOnStyle: Chromium, IndentWidth: 4}"  

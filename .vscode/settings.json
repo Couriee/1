@@ -6,5 +6,6 @@
     "C_Cpp.errorSquiggles": "enabled",
     "C_Cpp.intelliSenseEngine": "default",
     "C_Cpp.autocomplete": "default",
-    "C_Cpp.formatting": "default"
+    "C_Cpp.formatting": "default",
+    "C_Cpp.clang_format_style": "{ BasedOnStyle: Chromium, IndentWidth: 4}"
 }
