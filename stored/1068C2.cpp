@@ -14,39 +14,33 @@ set<int> ans;
 map<int, bool> mp;
 set<int> st;
 
-void solve()
-{
+void solve() {
     ans.clear();
     mp.clear();
     st.clear();
     int n, k;
     cin >> n >> k;
 
-    for (int i = 1; i <= n; i++)
-    {
+    for (int i = 1; i <= n; i++) {
         int val;
         cin >> val;
         st.insert(val);
     }
 
-    for (int val : st)
-    {
+    for (int val : st) {
         if (mp[val])
             continue;
 
         bool ok = true;
-        for (int j = val; j <= k; j += val)
-        {
-            if (!st.count(j))
-            {
+        for (int j = val; j <= k; j += val) {
+            if (!st.count(j)) {
                 ok = false;
                 break;
             }
             mp[j] = true;
         }
 
-        if (!ok)
-        {
+        if (!ok) {
             cout << -1 << endl;
             return;
         }
@@ -54,20 +48,17 @@ void solve()
     }
 
     cout << ans.size() << endl;
-    for (int v : ans)
-    {
+    for (int v : ans) {
         cout << v << " ";
     }
     cout << endl;
 }
 
-signed main()
-{
+signed main() {
     IOS;
     int t = 1;
     cin >> t;
-    while (t--)
-    {
+    while (t--) {
         solve();
     }
     return 0;

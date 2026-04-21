@@ -1,4 +1,5 @@
-// 思路,20串机器处理，如果有/2的，时间复杂度就是logn 可以直接模拟，没有/2的，直接出结果，不需要模拟
+// 思路,20串机器处理，如果有/2的，时间复杂度就是logn
+// 可以直接模拟，没有/2的，直接出结果，不需要模拟
 #include <bits/stdc++.h>
 #define int long long
 #define inf 0x3f3f3f3f
@@ -15,35 +16,26 @@ using namespace std;
 int n, k;
 string x;
 
-void solve()
-{
+void solve() {
     bool ff = 0;
     cin >> n >> k;
     cin >> x;
-    while (k--)
-    {
+    while (k--) {
         int ans = 0;
         int t;
         cin >> t;
         int res = t;
-        for (auto i : x)
-        {
-            if (i == 'B')
-            {
+        for (auto i : x) {
+            if (i == 'B') {
                 ff = 1;
             }
         }
 
-        if (ff)
-        {
-            for1(i, x.size())
-            {
-                if (x[i] == 'A')
-                {
+        if (ff) {
+            for1(i, x.size()) {
+                if (x[i] == 'A') {
                     res--;
-                }
-                else
-                {
+                } else {
                     res /= 2;
                 }
                 ans++;
@@ -51,30 +43,25 @@ void solve()
                 if (res == 0)
                     break;
 
-                if (i == x.size() - 1 && res > 0)
-                {
+                if (i == x.size() - 1 && res > 0) {
                     i = -1;
                     // cout << "___";
                 }
             }
 
             cout << ans;
-        }
-        else
-        {
+        } else {
             cout << t;
         }
 
         cout << endl;
     }
 }
-signed main()
-{
+signed main() {
     IOS;
     int t = 1;
     cin >> t;
-    while (t--)
-    {
+    while (t--) {
         solve();
     }
     return 0;
