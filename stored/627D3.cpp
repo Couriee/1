@@ -21,7 +21,6 @@ int gcd(int a, int b) {
 int lcd(int a, int b) {
     return a / gcd(a, b) * b;
 }
-int flag1 = 0, flag2 = 0;
 // ————————————————————————————————————————————————————————————————
 int n;
 int a[N], b[N];
