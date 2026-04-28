@@ -24,13 +24,12 @@ int gcd(int a, int b) {
 int lcd(int a, int b) {
     return a / gcd(a, b) * b;
 }
+int flag1, flag2;
 // ————————————————————————————————————————————————————————————————
 
 void solve() {
-    multiset<int> ax;
-    multiset<int> ay;
-    multiset<int, greater<int>> bx;  // 上升的set
-    multiset<int, greater<int>> by;  // 上升的set
+    vector<int> ax;
+    vector<int> ay;
 
     vector<pair<int, int>> arr;
     int n;
@@ -39,11 +38,12 @@ void solve() {
         int ta, te;
         cin >> ta >> te;
         arr.push_back({ta, te});
-        ax.insert(ta);
-        bx.insert(ta);
-        ay.insert(te);
-        by.insert(te);
+        ax.push_back(ta);
+        ay.push_back(te);
     }
+    sort(all(ax));
+    sort(all(ay));
+
     if (n == 1)
         cout << 1;
     else if (n == 2)
@@ -68,25 +68,31 @@ void solve() {
 
         long long ans = inf;
         for (auto [x, y] : arr) {
-            ax.erase(ax.find(x));
-            bx.erase(bx.find(x));
-            ay.erase(ay.find(y));
-            by.erase(by.find(y));
+            int x1, x2, y1, y2;
+            x1 = ax[0];
+            x2 = ax[n - 1];
+            y1 = ay[0];
+            y2 = ay[n - 1];
+            if (ax[0] == x)
+                x1 = ax[1];
+            if (ay[0] == y)
+                y1 = ay[1];
+            if (ax[n - 1] == x)
+                x2 = ax[n - 2];
+            if (ay[n - 1] == y)
+                y2 = ay[n - 2];
 
-            auto tem = (llabs(*ax.begin() - *bx.begin()) + (long long)1) *
-                       (llabs(*ay.begin() - *by.begin()) + (long long)1);
+            auto tem = (llabs(x1 - x2) + (long long)1) *
+                       (llabs(y1 - y2) + (long long)1);
 
-            ans = min(tem, ans);
-            ax.insert(x);
-            bx.insert(x);
-            ay.insert(y);
-            by.insert(y);
+            if (tem < n)
+                tem += min(llabs(x1 - x2) + (long long)1,
+                           llabs(y1 - y2) + (long long)1);
+
+            if (tem < ans)
+                ans = min(tem, ans), flag1 = x, flag2 = y;
         }
-        if (ans < n) {
-            cout << n;
-        } else {
-            cout << ans;
-        }
+        cout << ans;
     }
 
     cout << endl;
