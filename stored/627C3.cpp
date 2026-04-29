@@ -21,43 +21,32 @@ int gcd(int a, int b) {
 int lcd(int a, int b) {
     return a / gcd(a, b) * b;
 }
-int flag1 = 0, flag2 = 0;
 // ————————————————————————————————————————————————————————————————
 int n;
-int a[N], b[N];
-vector<int> c, d;
 void solve() {
-    cin >> n;
-    for2(i, n) {
-        cin >> a[i];
+    string x;
+    cin >> x;
+    x = "R" + x;
+    x = x + "R";
+    int mmax = -1;
+    int len = 0;
+    for1(i, x.size()) {
+        // cout << x[i];
+        if (x[i] == 'R') {
+            mmax = max(len, mmax);
+            len = 0;
+        } else {
+            len++;
+        }
     }
-    for2(i, n) {
-        cin >> b[i];
-        a[i] -= b[i];
-    }
-    for2(i, n) {
-        if (a[i] > 0)
-            c.push_back(a[i]);
-        else
-            d.push_back(a[i]);
-    }
-    sort(c.begin(), c.end());
-    sort(d.rbegin(), d.rend());
-    int j = 0;
-    int ans = 0;
-    for1(i, c.size()) {
-        while (j < d.size() && c[i] + d[j] > 0)
-            j++;
-        ans += j;
-    }
-    ans += ((long long)c.size() * (c.size() - 1)) / 2;
-    cout << ans << endl;
+
+    cout << mmax + 1 << endl;
 }
 
 signed main() {
     IOS;
     int t = 1;
-    // cin >> t;
+    cin >> t;
     while (t--) {
         solve();
     }
