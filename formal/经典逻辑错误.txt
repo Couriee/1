@@ -1,0 +1,42 @@
+
+void solve() {
+	int n;
+	cin >> n;
+	for2(i,n){
+		cin >> a[i];
+	}
+	for2(i,n){
+		cin >> b[i];
+		se.insert(i);
+	}
+	
+	ve.push({1,0});
+	vis[1] = 1; 
+	int f = 0;
+	while(ve.size()){
+		auto t = ve.front();
+		ve.pop();
+
+		auto it = se.upper_bound(t.x);		
+		
+		if(it==se.end()) continue;
+		
+		while(1){
+			if (*it > t.x+b[t.x]) break;
+			
+			if(*it-a[*it] == n){
+				f = 1;
+				cout << t.sum + 1;
+				return;
+			}		
+			if(vis[*it-a[*it]] == 1) continue;
+			vis[*it-a[*it]] = 1;
+			ve.push({*it-a[*it],t.sum+1});	
+			
+			it = se.erase(it);                  //把删除放在最后 但是中间如果有continue，会直接跳过删除
+		}										//注意不能直接continue，后续可能有些更新操作
+	}
+	
+	if(!f) cout << -1 ;
+
+}
