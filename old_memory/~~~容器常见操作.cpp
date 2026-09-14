@@ -13,8 +13,8 @@ int main(){
 	map<int,int> b = a;  
 	a[1]=100;
 	map<int,int> c(a);
-	map<int,int> d(a.begin(),a.end());
 	
+	map<int,int> d(a.begin(),a.end()); //复制拷贝迭代器
 	ve.insert(ve.begin(),3);
 	dq.push_back(x);
 	dq.push_front(x);
@@ -22,10 +22,9 @@ int main(){
 	dq.pop_front();
 	dq.front();
 	dq.back();
-	//dq[i];  随机访问
+	dq[dq.size()-2];  //随机访问
 	dq.size();
 	dq.empty();
-	
 	s1 = "123";
 	s2 = "123";
 	s1.compare(1,len1,s2,2,len2);  //12 是下标  子串比较

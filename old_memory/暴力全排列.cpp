@@ -11,8 +11,4 @@ int main() {
 			cout << i;
 		cout << endl;
 	}while(next_permutation(arr.begin(),arr.end()));
-	
-	
-
-
 }

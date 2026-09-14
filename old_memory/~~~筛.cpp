@@ -14,23 +14,14 @@ int s[N];
 
 void ai(int n){
 	a[1] = 1,a[2] = 0,a[0] = 1;
-
-	
 	for(int i=2;i<=n;i++){
 		if(!a[i]){
-			
 			aa.push_back(i);
-			
 			for(int j=i*i;j<=n;j+=i){
 				a[j] = 1;
-			
 			}
-			
 		}
-		
 	}
-
-	
 }
 
 
