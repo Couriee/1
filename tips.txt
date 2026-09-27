@@ -1,0 +1,132 @@
+
+
+~~~~~~~~~~~~~关于标记功能vis：
+一维：数组,map,unordered_set都可以，数组和un为o(1),而map为o(logn)
+二维：只能map(pair)和数组，un需要重新编写哈希函数
+注意空间：不要盲目1e9的int，记得计算，map更加省空间，但是查找慢，un查找快，但是二维麻烦，数组快，但是占空间(必要情况下 可以使用int_8)
+
+
+~~~~~~~~~~~~~dp问题
+
+不一定是dp[n]与dp[n-1]，不一定是对原数组进行dp，可能是转化之后，得到的新数组 然后 对这个数组进行dp
+只对原数字dp过于局限 
+
+
+对于棋盘表格类的二维dp，可以逐行进行，而不是forfor遍历进行。对于皇后问题，有了对角线的限制，所以只能dfs，但如果没有对角线的限制，
+就是一个排列数组合数的问题，cnk*cmK*k
+
+
+
+~~~~~~~~~~~~~基础知识
+1.IOS解绑之后cout输出，是先暂存到小缓冲区，等程序结束，缓冲区满了，或者输出遇到换行符等，才会输出
+
+
+
+~~~~~~~~~~~~~map和umap
+map 的 [] 运算符在访问不存在的键时会自动插入并赋默认值 0，导致 0 > -1 永远成立使用 map.find(key) != map.end() 来安全检查。
+
+作为哈希/标记使用时，直接mp[1]是会隐式插入1:0的键值,所以查找时，使用mp.find(x) != mp.end()
+
+unordered_set 作为哈希表用，find插入删除查找，平均o(1)
+
+
+
+~~~~~~~~~~~~~特殊函数
+ceil是上取整，int类型转换是下取整，round是四舍五入
+
+确保输出大数时，不会输出科学计数法
+cout << fixed << setprecision(10) << (double)result << endl;
+
+使用 find 返回的迭代器 先判断是不是end() 然后再取值*it
+
+
+
+~~~~~~~~~~~~~dfs递归
+有返回值的搜索dfs，dfs中的嵌套dfs 不能直接 dfs，而是if（dfs） return 1；
+
+
+剪枝操作  对于对称的dfs问题，可以将其优化掉
+
+exit (0),return;    dfs内部使用直接结束dfs
+
+树和无向图 dfs遍历时 记得传入父节点，防止循环
+
+拓扑排序 是什么 是将有向图的顶点按照入度从小到大排，每排出一个，就得删除这个点，重新算入度
+
+注意dfs有些mk数组状态标记，防止重复走的，dfs{dfs} 内层dfs完成后是不需要撤回标记的（mk[][] = 0）
+是回溯和状态标记的区别
+
+递归不要使用全局变量，最好传参，使用dfs（a,b,c）
+1. 递归：每一层 dfs 生成**独立栈帧**，本层局部变量是副本，下层修改自己栈帧的数据，不会碰上层。
+2. 全局变量不在栈上，**不属于任何一层栈帧**。所有递归栈帧共享同一块内存地址。
+
+
+
+
+~~~~~~~~~~~~~dp动态规划(背包)
+多重背包，一个物体限制次数 ，二进制拆分，1 2 4 8 16 （2倍，4倍，8倍）， 转为01背包
+
+分组背包 是每个组只能选一个 循环 是 先组循环，然后容量循环，然后是类别循环 
+
+
+
+
+
+
+
+
+
+//武器组
+vector<Item> weapon;
+weapon.push_back({6,12});
+weapon.push_back({3,5});
+weapon.push_back({2,3});
+groups.push_back(weapon);
+//防具组
+vector<Item> armor;
+armor.push_back({7,15});
+armor.push_back({4,8});
+groups.push_back(armor);
+
+
+提取指定分隔符左边	find + substr	str.substr(0, str.find(','))
+提取指定分隔符右边	find + substr	str.substr(str.find(',') + 1)
+提取最后一个分隔符后	find_last_of + substr	str.substr(str.find_last_of('/') + 1)
+提取前缀	substr	str.substr(0, n)
+提取后缀	substr	str.substr(str.length() - n)
+去除首尾空格	find_first_not_of + find_last_not_of + substr	str.substr(start, end-start+1)
+提取括号内容	find + substr	str.substr(l+1, r-l-1)
+替换子串	find + replace	str.replace(pos, len, newStr)
+插入子串	insert	str.insert(pos, newStr)
+删除子串	erase	str.erase(pos, count)
+判断是否包含	find	str.find("sub") != npos
+字符串转数字	stoi/stod	int n = stoi(str)
+数字转字符串	to_string	string s = to_string(123)
+
+
+replace()	替换子串	str.replace(pos, count, newStr)
+
+insert()	插入子串	str.insert(pos, newStr)
+
+erase()	删除子串	str.erase(pos, count)
+
+clear()	清空字符串	str.clear()
+
+find()	从前向后查找	位置 / npos	str.find(' ')
+rfind()	从后向前查找	位置 / npos	str.rfind(' ')
+find_first_of()	查找第一个匹配的字符	位置 / npos	str.find_first_of("aeiou")
+find_last_of()	查找最后一个匹配的字符	位置 / npos	str.find_last_of("aeiou")
+find_first_not_of()	查找第一个不匹配的字符	位置 / npos	str.find_first_not_of(" ")
+find_last_not_of()	查找最后一个不匹配的字符	位置 / npos	str.find_last_not_of(" ")
+
+if (s1.compare(s2) < 0)  { /* s1 < s2 */ }
+
+string x = reverse(sub.begin(), sub.end())
+x.reverse()
+
+
+
+
+
+
+
