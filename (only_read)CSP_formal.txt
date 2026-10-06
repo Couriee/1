@@ -1,0 +1,360 @@
+CCF CSP 备考代码模板总结
+
+一、基础模板
+#include <bits/stdc++.h>
+#define int long long
+#define inf 0x3f3f3f3f3f3f3f3f
+#define lowbit(x) ((x) & (-x))
+#define all(a) a.begin(), a.end()
+#define IOS std::ios::sync_with_stdio(false), cin.tie(0), cout.tie(0)
+#define for1(i, n) for (int i = 0; i < n; i++)
+#define for2(i, n) for (int i = 1; i <= n; i++)
+#define for3(i, n, a) for (int i = a; i <= n; i++)
+#define for4(i, n, a, b) for (int i = a; i <= n; i += b)
+#define for11(i, n) for (int i = n; i >= 0; i--)
+#define for22(i, n) for (int i = n; i >= 1; i--)
+#define for33(i, n, a) for (int i = n; i >= a; i--)
+#define for44(i, n, a, b) for (int i = n; i >= a; i -= b)
+#define endl '\n'
+#define pb push_back
+const int N = 2e5 + 10;
+using namespace std;
+int gcd(int a, int b) {return b ? gcd(b, a % b) : a;}
+int lcd(int a, int b) {return a / gcd(a, b) * b;}
+signed main() {}
+
+二、输出格式控制
+确保输出大数时，不会输出科学计数法：
+cout << fixed << setprecision(10) << (double)result << endl;
+
+三、字符串操作
+3.1 常用提取与修改
+功能	方法	示例
+提取指定分隔符左边	find + substr	str.substr(0, str.find(','))
+提取指定分隔符右边	find + substr	str.substr(str.find(',') + 1)
+提取最后一个分隔符后	find_last_of + substr	str.substr(str.find_last_of('/') + 1)
+提取前缀	substr	str.substr(0, n)
+提取后缀	substr	str.substr(str.length() - n)
+去除首尾空格	find_first_not_of + find_last_not_of + substr	str.substr(start, end-start+1)
+提取括号内容	find + substr	str.substr(l+1, r-l-1)
+替换子串	find + replace	str.replace(pos, len, newStr)
+插入子串	insert	str.insert(pos, newStr)
+删除子串	erase	str.erase(pos, count)
+判断是否包含	find	str.find("sub") != npos
+字符串转数字	stoi/stod	int n = stoi(str)
+数字转字符串	to_string	string s = to_string(123)
+
+3.2 成员函数速查
+函数	功能	返回值/示例
+replace()	替换子串	str.replace(pos, count, newStr)
+insert()	插入子串	str.insert(pos, newStr)
+erase()	删除子串	str.erase(pos, count)
+clear()	清空字符串	str.clear()
+find()	从前向后查找	位置 / npos，str.find(' ')
+rfind()	从后向前查找	位置 / npos，str.rfind(' ')
+find_first_of()	查找第一个匹配的字符	位置 / npos，str.find_first_of("aeiou")
+find_last_of()	查找最后一个匹配的字符	位置 / npos，str.find_last_of("aeiou")
+find_first_not_of()	查找第一个不匹配的字符	位置 / npos，str.find_first_not_of(" ")
+find_last_not_of()	查找最后一个不匹配的字符	位置 / npos，str.find_last_not_of(" ")
+
+3.3 字符串比较与反转
+if (s1.compare(s2) < 0)  { /* s1 < s2 */ }
+
+string x = reverse(sub.begin(), sub.end())
+x.reverse()
+
+子串比较：
+s1 = "123";
+s2 = "123";
+s1.compare(1,len1,s2,2,len2);  //12 是下标  子串比较
+
+四、STL 容器操作
+map<int,int> d(a.begin(),a.end()); //复制拷贝迭代器
+ve.insert(ve.begin(),3);
+dq.push_back(x);
+dq.push_front(x);
+dq.pop_back();
+dq.pop_front();
+dq.front();
+dq.back();
+dq[dq.size()-2];  //随机访问
+dq.size();
+dq.empty();
+
+五、数学函数
+asin(x)
+sin(x)
+sin(M_PI/2) // 1
+fmod(a,b) 浮点数取模：
+exp(x) 指数
+
+六、暴力全排列
+vector<int> arr = {2,2,1,2,44};
+sort(arr.begin(),arr.end());
+do{
+	for(auto i : arr) 
+		cout << i;
+	cout << endl;
+}while(next_permutation(arr.begin(),arr.end()));
+
+七、素数筛（埃氏筛）
+void ai(int n){
+	a[1] = 1,a[2] = 0,a[0] = 1;
+	for(int i=2;i<=n;i++){
+		if(!a[i]){
+			aa.push_back(i);
+			for(int j=i*i;j<=n;j+=i){
+				a[j] = 1;
+			}
+		}
+	}
+}
+
+八、图论：优先队列 Dijkstra
+#include <bits/stdc++.h>
+#define int long long
+#define inf 0x3f3f3f3f3f3f3f3f
+#define lowbit(x) ((x) & (-x))
+#define all(a) a.begin(), a.end()
+#define IOS std::ios::sync_with_stdio(false), cin.tie(0), cout.tie(0)
+#define for1(i, n) for (int i = 0; i < n; i++)
+#define for2(i, n) for (int i = 1; i <= n; i++)
+#define for3(i, n, a) for (int i = a; i <= n; i++)
+#define for4(i, n, a, b) for (int i = a; i <= n; i += b)
+#define for11(i, n) for (int i = n; i >= 0; i--)
+#define for22(i, n) for (int i = n; i >= 1; i--)
+#define for33(i, n, a) for (int i = n; i >= a; i--)
+#define for44(i, n, a, b) for (int i = n; i >= a; i -= b)
+#define endl '\n'
+#define pb push_back
+const int N = 2e5 + 10;
+using namespace std;
+int gcd(int a, int b) {return b ? gcd(b, a % b) : a;}
+int lcd(int a, int b) {return a / gcd(a, b) * b;}
+int n,m;
+int x[N],y[N];
+struct node{
+	int id;
+	int dis;
+	node(int b,int c){
+		id=b;
+		dis=c;
+	}
+	bool operator < (const node &A) const{
+		return dis > A.dis; 
+	}
+};
+struct edge{
+	int to;
+	int w;
+	edge(int a,int c){
+		to=a;
+		w=c;
+	}
+};
+// 用法是 直接   edge x = edge(a,b);
+vector<edge> G[N];
+bool vis[N];
+int dis[N];
+void dij(){
+	int be = 1; 
+	memset(dis,0x3f,sizeof(dis));
+	memset(vis,0,sizeof(vis));
+	dis[be] = 0;
+	priority_queue<node> qu;
+	qu.push(node(be,0));
+	while(qu.size()){
+		auto xx = qu.top();
+		qu.pop();
+		if(vis[xx.id]) continue;       ///易忘细节1
+		vis[xx.id] = 1;
+		for(auto i:G[xx.id]){
+			if(vis[i.to]) continue;        //易忘细节2
+			if(dis[i.to]>=xx.dis+i.w){
+				dis[i.to]=xx.dis+i.w;
+				qu.push(node(i.to,dis[i.to]));
+			}
+		}
+	}
+}
+signed main(){
+	cin>>n>>m;
+	for3(i,n,1)	{
+		cin>>x[i]>>y[i];
+	}
+	for3(i,m,1){
+		int xx,yy,r,t;
+		cin>>xx>>yy>>r>>t;
+		vector<int > aa,bb;
+		for3(j,n,1){
+			if(    xx-r<=x[j]&&x[j]<=xx+r&&yy-r<=y[j]&&y[j]<=yy+r){
+				aa.pb(j);
+				bb.pb(j);
+			}
+		}
+		for(auto ii:aa){
+			for(auto jj:bb){
+				if(ii==jj){
+					continue;
+				}
+				G[ii].pb(edge(jj,t));
+			}
+		}
+	}
+	dij();
+	if(dis[n]==inf){cout<<"Nan";exit(0);}
+	cout<<dis[n];
+	return 0;
+}
+
+九、经典 DP 模板
+9.1 线性 DP - 最长上升子序列 (LIS)
+/* 1. 线性 DP - 最长上升子序列 (LIS) */
+void linearDP() {
+	vector<int> a = {1,3,2,5,4};
+	int n = a.size();
+	vector<int> dp(n,1); // dp[i] = LIS以i结尾长度
+	for(int i=0;i<n;i++)
+		for(int j=0;j<i;j++)
+			if(a[j]<a[i]) dp[i]=max(dp[i],dp[j]+1);
+	cout<<"LIS长度:"<<*max_element(dp.begin(),dp.end())<<endl;
+}
+
+9.2 区间 DP - 矩阵连乘/石子合并
+/* 2. 区间 DP - 矩阵连乘/石子合并 */
+void intervalDP() {
+	int n = 5;
+	vector<int> arr = {0,1,2,3,4,5}; // 示例长度 n+1
+	vector<vector<int>> dp(n, vector<int>(n,0));
+	for(int len=2;len<n;len++){
+		for(int i=0;i+len<n;i++){
+			int j=i+len;
+			dp[i][j]=INT_MAX;
+			for(int k=i+1;k<j;k++)
+				dp[i][j]=min(dp[i][j],dp[i][k]+dp[k][j]+arr[i]*arr[k]*arr[j]);
+		}
+	}
+	cout<<"区间DP结果:"<<dp[0][n-1]<<endl;
+}
+
+9.3 0-1 背包
+/* 3. 0-1 背包 */
+void knapsack01() {
+	int n=3,W=10;
+	vector<int> w={3,4,5}, v={30,50,60};
+	vector<int> dp(W+1,0);
+	for(int i=0;i<n;i++)
+		for(int j=W;j>=w[i];j--)
+			dp[j]=max(dp[j],dp[j-w[i]]+v[i]);
+	cout<<"0-1 背包最大价值:"<<dp[W]<<endl;
+}
+
+9.4 完全背包
+/* 4. 完全背包 */
+void knapsackComplete() {
+	int n=3,W=10;
+	vector<int> w={3,4,5},v={30,50,60};
+	vector<int> dp(W+1,0);
+	for(int i=0;i<n;i++)
+		for(int j=w[i];j<=W;j++)
+			dp[j]=max(dp[j],dp[j-w[i]]+v[i]);
+	cout<<"完全背包最大价值:"<<dp[W]<<endl;
+}
+
+9.5 树形 DP - 树上最大独立集
+/* 5. 树形 DP - 树上最大独立集 */
+vector<vector<int>> g;
+vector<int> f0,f1;
+void dfsTreeDP(int u,int fa){
+	f0[u]=0; f1[u]=1;
+	for(int v:g[u]){
+		if(v==fa) continue;
+		dfsTreeDP(v,u);
+		f0[u]+=max(f0[v],f1[v]);
+		f1[u]+=f0[v];
+	}
+}
+void treeDP() {
+	int n=5;
+	g.assign(n+1,{});
+	f0.resize(n+1); f1.resize(n+1);
+	// 示例建图
+	g[1].push_back(2); g[2].push_back(1);
+	g[1].push_back(3); g[3].push_back(1);
+	g[2].push_back(4); g[4].push_back(2);
+	g[2].push_back(5); g[5].push_back(2);
+	dfsTreeDP(1,0);
+	cout<<"树形DP结果:"<<max(f0[1],f1[1])<<endl;
+}
+
+9.6 数位 DP 模板
+/* 6. 数字 DP 模板 - 统计位数/数字条件 */
+int dpDigit[20][2];
+int dfsDigit(vector<int> &digits,int pos,int tight){
+	if(pos==digits.size()) return 1;
+	if(dpDigit[pos][tight]!=-1) return dpDigit[pos][tight];
+	int res=0;
+	int limit=tight?digits[pos]:9;
+	for(int d=0;d<=limit;d++)
+		res+=dfsDigit(digits,pos+1,tight&&(d==limit));
+	return dpDigit[pos][tight]=res;
+}
+
+9.7 状态压缩 DP - TSP/集合问题
+/* 7. 状态压缩 DP - TSP/集合问题 */
+void stateCompressDP() {
+	int n=4;
+	vector<vector<int>> cost={{0,1,2,3},{1,0,4,5},{2,4,0,6},{3,5,6,0}};
+	int N=1<<n;
+	vector<vector<int>> dp(N, vector<int>(n,INT_MAX/2));
+	dp[1][0]=0; // 起点
+	for(int mask=1;mask<N;mask++)
+		for(int u=0;u<n;u++)
+			if(mask&(1<<u))
+				for(int v=0;v<n;v++)
+					if(!(mask&(1<<v)))
+						dp[mask|(1<<v)][v]=min(dp[mask|(1<<v)][v], dp[mask][u]+cost[u][v]);
+	int ans=INT_MAX;
+	for(int i=0;i<n;i++) ans=min(ans, dp[N-1][i]);
+	cout<<"状态压缩DP结果:"<<ans<<endl;
+}
+
+9.8 序列计数 DP - 爬楼梯/组合数
+/* 8. 序列计数 DP - 爬楼梯/组合数 */
+void sequenceDP() {
+	int n=10;
+	vector<int> dp(n+1,0);
+	dp[0]=1;
+	for(int i=1;i<=n;i++)
+		for(int k=1;k<=2;k++)
+			if(i>=k) dp[i]+=dp[i-k];
+	cout<<"爬楼梯方式数:"<<dp[n]<<endl;
+}
+
+9.9 LCS - 最长公共子序列
+/* 9. LCS - 最长公共子序列 */
+void LCS() {
+	string s1="abcde", s2="ace";
+	int n=s1.size(), m=s2.size();
+	vector<vector<int>> dp(n+1, vector<int>(m+1,0));
+	for(int i=1;i<=n;i++)
+		for(int j=1;j<=m;j++)
+			dp[i][j]= (s1[i-1]==s2[j-1])?dp[i-1][j-1]+1:max(dp[i-1][j], dp[i][j-1]);
+	cout<<"LCS长度:"<<dp[n][m]<<endl;
+}
+
+9.10 区间合并/最优 DP
+/* 10. 区间合并/最优 DP */
+void mergeIntervalDP() {
+	int n=4;
+	vector<int> arr={0,1,2,3,4};
+	vector<vector<int>> dp(n+1, vector<int>(n+1,INT_MAX));
+	for(int i=0;i<=n;i++) dp[i][i]=0;
+	for(int len=2;len<=n;len++)
+		for(int i=0;i+len<=n;i++){
+		int j=i+len;
+		for(int k=i+1;k<j;k++)
+			dp[i][j]=min(dp[i][j], dp[i][k]+dp[k][j]+arr[i]*arr[k]*arr[j]);
+	}
+	cout<<"区间合并DP结果:"<<dp[0][n]<<endl;
+}
