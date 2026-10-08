@@ -28,6 +28,7 @@ void deb(int x) {
 }
 // ————————————————————————————————————————————————————————————————
 
+void test() {}
 void solve() {}
 signed main() {
     IOS;
@@ -35,6 +36,7 @@ signed main() {
     // cin >> t;
     while (t--) {
         solve();
+        // test();
     }
     return 0;
 }
