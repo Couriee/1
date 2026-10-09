@@ -16,6 +16,7 @@
 #define endl '\n'
 #define pb push_back
 const int N = 2e5 + 10;
+const int mod = 80112002;
 using namespace std;
 int gcd(int a, int b) {
     return b ? gcd(b, a % b) : a;
