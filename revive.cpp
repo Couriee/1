@@ -29,29 +29,8 @@ void deb(int x) {
 }
 // ————————————————————————————————————————————————————————————————
 
-int a[33];
-int b[33];
-int dp[33][33];
-
 void test() {}
-void solve() {
-    int m, n;
-    cin >> m >> n;
-    for2(i, n) {
-        cin >> a[i];
-        b[i] = a[i];
-    }
-    for3(i, n, 1) {
-        for3(j, n, 0) {
-            if (j - a[i] > 0)
-                dp[i][j] = max(dp[i - 1][j], dp[i - 1][j - a[i]] + b[i]);
-            else
-                dp[i][j] = dp[i - 1][j];
-        }
-    }
-
-    cout << m - dp[n][m];
-}
+void solve() {}
 signed main() {
     IOS;
     int t = 1;
