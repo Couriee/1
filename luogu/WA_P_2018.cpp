@@ -28,6 +28,8 @@ void deb(int x) {
     cout << "__________" << x << "__________" << endl;
 }
 // ————————————————————————————————————————————————————————————————
+// the question is not solved yet
+
 // int arr[1111];
 vector<int> G[1111];
 int d[1111];
