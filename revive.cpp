@@ -17,6 +17,9 @@
 #define pb push_back
 const int N = 2e5 + 10;
 const int mod = 80112002;
+bitset<50> bit;
+// bita[1] = bita[2] = bita[3] = 1; 还可以进行位运算（所有位同时进行）bita &
+// bitb;
 using namespace std;
 int gcd(int a, int b) {
     return b ? gcd(b, a % b) : a;
